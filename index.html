@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ithesh Udaiyar — aspiring software engineer portfolio">
+<title>Ithesh Udaiyar | Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#050713; --panel:rgba(12,17,38,.76); --panel2:rgba(16,22,48,.68);
+  --text:#f7f8ff; --muted:#aeb5cc; --blue:#38bdf8; --violet:#a855f7;
+  --purple:#7c3aed; --line:rgba(148,163,184,.17); --shadow:0 25px 70px rgba(0,0,0,.42);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);
+  background:
+   radial-gradient(circle at 75% 8%,rgba(124,58,237,.23),transparent 26%),
+   radial-gradient(circle at 18% 35%,rgba(14,165,233,.12),transparent 24%),
+   linear-gradient(135deg,#040610,#08091a 45%,#050713);
+  min-height:100vh;overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:55px 55px;
+  mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+a{text-decoration:none;color:inherit}
+.shell{display:flex;min-height:100vh}
+.sidebar{
+  position:fixed;left:18px;top:18px;bottom:18px;width:112px;z-index:20;
+  padding:16px 10px;border:1px solid rgba(168,85,247,.25);border-radius:18px;
+  background:rgba(7,10,25,.82);backdrop-filter:blur(20px);box-shadow:var(--shadow);
+  display:flex;flex-direction:column;align-items:center;
+}
+.logo{width:62px;height:62px;border-radius:15px;display:grid;place-items:center;font-size:1.55rem;font-weight:800;
+  background:linear-gradient(135deg,#38bdf8,#8b5cf6);-webkit-background-clip:text;color:transparent;
+  border:1px solid rgba(56,189,248,.3);margin-bottom:22px}
+.side-links{display:flex;flex-direction:column;gap:8px;width:100%}
+.side-links a{
+  padding:10px 5px;border-radius:9px;text-align:center;font-size:.68rem;color:#aeb5cc;
+  transition:.25s;border:1px solid transparent
+}
+.side-links a:hover,.side-links a.active{color:#fff;border-color:rgba(168,85,247,.5);background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(168,85,247,.18));box-shadow:0 0 20px rgba(124,58,237,.16)}
+.side-bottom{margin-top:auto;display:grid;gap:8px;width:100%}
+.icon-btn{padding:9px;border:1px solid var(--line);border-radius:9px;text-align:center;color:#d9def0;font-size:.75rem}
+.cv{background:linear-gradient(135deg,#7c3aed,#a855f7);font-weight:700}
+.main{width:calc(100% - 150px);margin-left:145px;padding:26px 38px 0}
+.topbar{display:flex;justify-content:flex-end;gap:10px;align-items:center;margin-bottom:12px}
+.pill{font-size:.78rem;padding:9px 14px;border:1px solid rgba(56,189,248,.22);border-radius:999px;background:rgba(8,16,34,.55);color:#cbd5e1}
+.pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 12px #22c55e;margin-right:7px}
+.hero{min-height:640px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:40px}
+.kicker{color:#c4b5fd;font-weight:700;margin-bottom:12px}
+h1{font-size:clamp(3.6rem,7vw,6.5rem);line-height:.9;letter-spacing:-5px;margin-bottom:18px}
+.gradient{background:linear-gradient(100deg,#fff 10%,#60a5fa 45%,#c084fc 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h2{font-size:clamp(1.25rem,2.2vw,1.8rem);margin-bottom:15px}
+.hero h2 span{color:#60a5fa}.hero p{max-width:620px;color:var(--muted);font-size:1.04rem;line-height:1.8}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{padding:13px 18px;border:1px solid var(--line);border-radius:11px;font-weight:700;transition:.2s}
+.btn:hover{transform:translateY(-2px)}.primary{background:linear-gradient(135deg,#2563eb,#9333ea);box-shadow:0 12px 35px rgba(124,58,237,.25)}.ghost{background:rgba(255,255,255,.03)}
+.hero-photo{display:flex;justify-content:center;position:relative}
+.photo-card{
+  width:min(450px,88vw);border:1px solid rgba(168,85,247,.45);border-radius:26px;padding:10px;
+  background:linear-gradient(145deg,rgba(37,99,235,.15),rgba(168,85,247,.15));
+  box-shadow:0 0 70px rgba(124,58,237,.24),var(--shadow);position:relative
+}
+.photo-card:before{content:"";position:absolute;inset:12%;border:1px solid rgba(56,189,248,.55);border-radius:50%;box-shadow:0 0 45px rgba(56,189,248,.24);z-index:0}
+.photo{width:100%;aspect-ratio:1;object-fit:cover;object-position:center 24%;border-radius:20px;display:block;position:relative;z-index:1}
+.photo-note{position:absolute;z-index:2;left:10px;right:10px;bottom:10px;padding:16px 18px;border-radius:14px;background:rgba(7,10,25,.76);backdrop-filter:blur(12px);border:1px solid rgba(168,85,247,.35);display:flex;gap:12px;align-items:center}
+.bolt{font-size:1.4rem;color:#60a5fa}.photo-note small{display:block;color:var(--muted);margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(10,15,35,.72);margin:0 0 28px}
+.stat{text-align:center;padding:18px 10px;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat strong{display:block;font-size:1.45rem;color:#a78bfa}.stat span{font-size:.72rem;color:var(--muted)}
+section{padding:55px 0}.section-title{font-size:1.65rem;margin-bottom:8px}.section-sub{color:var(--muted);margin-bottom:25px}
+.glass{border:1px solid var(--line);background:linear-gradient(145deg,rgba(14,22,52,.78),rgba(7,12,30,.65));border-radius:18px;box-shadow:0 18px 55px rgba(0,0,0,.22)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{padding:25px}.card p{color:var(--muted);line-height:1.75}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem;color:#cbd5e1;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:13px;padding:18px;line-height:1.8}
+.code .key{color:#60a5fa}.code .str{color:#c084fc}.code .green{color:#34d399}
+.skills{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}.skill{text-align:center;padding:18px 8px}.skill .ico{font-size:1.8rem}.skill b{font-size:.76rem;display:block;margin-top:7px}.meter{height:4px;border-radius:4px;background:rgba(255,255,255,.1);margin-top:11px}.meter i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#38bdf8,#a855f7)}
+.projects{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.project{overflow:hidden}.project-img{height:125px;background:linear-gradient(135deg,#111a42,#24104a);display:grid;place-items:center;font-size:2.4rem;border-bottom:1px solid var(--line)}.project-body{padding:17px}.project h3{font-size:.95rem}.project p{font-size:.76rem;color:var(--muted);margin-top:6px;min-height:57px}.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}.tag{font-size:.62rem;padding:4px 7px;border-radius:999px;border:1px solid rgba(96,165,250,.25);color:#93c5fd;background:rgba(59,130,246,.08)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.timeline{border-left:2px solid rgba(124,58,237,.35);padding-left:20px}.item{position:relative;padding-bottom:22px}.item:last-child{padding-bottom:0}.item:before{content:"";position:absolute;left:-27px;top:5px;width:10px;height:10px;border-radius:50%;background:#8b5cf6;box-shadow:0 0 15px #8b5cf6}.item h3{font-size:.95rem;color:#c4b5fd}.item p{font-size:.78rem;margin-top:3px}.cert{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.8rem}.cert:last-child{border:0}.check{color:#22c55e}.year{color:#94a3b8}
+.contact{display:grid;grid-template-columns:1.15fr 1.85fr;gap:18px}.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.contact-card{padding:18px}.contact-card small{display:block;color:#94a3b8;margin-bottom:4px}.contact-card a{font-size:.82rem;color:#e2e8f0;word-break:break-word}
+footer{border-top:1px solid var(--line);padding:22px 0;color:#8f98b2;font-size:.75rem;display:flex;justify-content:space-between}
+.reveal{opacity:0;transform:translateY(18px);transition:.7s}.reveal.show{opacity:1;transform:none}
+@media(max-width:1050px){.skills{grid-template-columns:repeat(4,1fr)}.projects{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-photo{order:-1}.photo-card{max-width:420px}.hero{padding-top:20px}}
+@media(max-width:760px){
+ .sidebar{position:fixed;left:8px;right:8px;top:auto;bottom:8px;width:auto;height:64px;flex-direction:row;padding:7px 8px;border-radius:16px}
+ .logo,.side-bottom{display:none}.side-links{flex-direction:row;justify-content:space-around;gap:2px}.side-links a{font-size:.6rem;padding:8px 5px;flex:1}
+ .main{width:100%;margin-left:0;padding:15px 14px 85px}.topbar{justify-content:center}.hero{min-height:auto;padding:35px 0 20px;text-align:center}.hero p{margin:auto}
+ h1{font-size:clamp(3rem,16vw,5rem);letter-spacing:-3px}.buttons{justify-content:center}
+ .stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .about-grid,.two,.contact{grid-template-columns:1fr}.skills{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:1fr}
+ .contact-grid{grid-template-columns:1fr}footer{flex-direction:column;gap:8px;text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="logo">IU</div>
+  <nav class="side-links">
+    <a class="active" href="#home">⌂<br>Home</a>
+    <a href="#about">●<br>About</a>
+    <a href="#skills">&lt;/&gt;<br>Skills</a>
+    <a href="#projects">▣<br>Projects</a>
+    <a href="#education">◆<br>Education</a>
+    <a href="#certificates">✦<br>Certificates</a>
+    <a href="#contact">✉<br>Contact</a>
+  </nav>
+  <div class="side-bottom">
+    <a class="icon-btn" href="https://github.com/ithesh18-bot" target="_blank">GitHub</a>
+    <a class="icon-btn cv" href="#" onclick="alert('Add your resume PDF link here.');return false">CV ↓</a>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="topbar"><span class="pill"><i></i> Available for opportunities</span><a class="pill" href="#contact">Let's Connect ↗</a></div>
+
+  <section class="hero reveal" id="home">
+    <div>
+      <div class="kicker">Hi, I'm</div>
+      <h1><span class="gradient">Ithesh<br>Udaiyar</span></h1>
+      <h2>Aspiring <span>Software Engineer</span></h2>
+      <p>I’m a technology learner who enjoys turning ideas into real projects. I’m building my skills in web development, programming, AI and cybersecurity while working toward becoming a strong software engineer.</p>
+      <div class="buttons">
+        <a class="btn primary" href="#projects">View My Work →</a>
+        <a class="btn ghost" href="#contact">Contact Me ✉</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="photo-card">
+        <img class="photo" src="profile.jpg" alt="Ithesh Udaiyar">
+        <div class="photo-note"><span class="bolt">⚡</span><div><b>Always learning,</b><small>always building.</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats reveal">
+    <div class="stat"><strong>6+</strong><span>Repositories</span></div>
+    <div class="stat"><strong>8+</strong><span>Projects</span></div>
+    <div class="stat"><strong>17</strong><span>Years Old</span></div>
+    <div class="stat"><strong>CSE</strong><span>Engineering</span></div>
+  </div>
+
+  <section id="about" class="reveal">
+    <h2 class="section-title">About Me</h2><p class="section-sub">A little about the person behind the projects.</p>
+    <div class="about-grid">
+      <article class="glass card"><p>I’m Ithesh Udaiyar, an aspiring software engineer and technology enthusiast from Mumbai. I enjoy experimenting with websites, apps and automation, and I learn best by building things. My current interests include software development, AI, cybersecurity and creating useful digital products.</p></article>
+      <article class="glass card"><div class="code"><span class="key">const</span> Ithesh = {<br>&nbsp;&nbsp;name: <span class="str">"Ithesh Udaiyar"</span>,<br>&nbsp;&nbsp;passion: <span class="str">"Coding"</span>,<br>&nbsp;&nbsp;learning: <span class="str">"Web Dev + AI"</span>,<br>&nbsp;&nbsp;focus: <span class="str">"Cybersecurity"</span>,<br>&nbsp;&nbsp;goal: <span class="green">"Software Engineer"</span><br>};</div></article>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <h2 class="section-title">My Skills</h2><p class="section-sub">Technologies and areas I’m learning through hands-on projects.</p>
+    <div class="skills">
+      <div class="glass skill"><div class="ico">🌐</div><b>HTML</b><div class="meter"><i style="width:90%"></i></div></div>
+      <div class="glass skill"><div class="ico">🎨</div><b>CSS</b><div class="meter"><i style="width:82%"></i></div></div>
+      <div class="glass skill"><div class="ico">⚡</div><b>JavaScript</b><div class="meter"><i style="width:70%"></i></div></div>
+      <div class="glass skill"><div class="ico">🐍</div><b>Python</b><div class="meter"><i style="width:58%"></i></div></div>
+      <div class="glass skill"><div class="ico">C</div><b>C</b><div class="meter"><i style="width:45%"></i></div></div>
+      <div class="glass skill"><div class="ico">☕</div><b>Java</b><div class="meter"><i style="width:40%"></i></div></div>
+      <div class="glass skill"><div class="ico">🔀</div><b>Git</b><div class="meter"><i style="width:65%"></i></div></div>
+      <div class="glass skill"><div class="ico">🐙</div><b>GitHub</b><div class="meter"><i style="width:75%"></i></div></div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <h2 class="section-title">Featured Projects</h2><p class="section-sub">Projects from my GitHub and recent building journey.</p>
+    <div class="projects">
+      <article class="glass project"><div class="project-img">🪙</div><div class="project-body"><h3>Toss App</h3><p>A simple coin toss app built for quick heads-or-tails results.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div></div></article>
+      <article class="glass project"><div class="project-img">🪙</div><div class="project-body"><h3>Toss-coin</h3><p>A digital coin toss project with a clean interactive interface.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div></div></article>
+      <article class="glass project"><div class="project-img">💇</div><div class="project-body"><h3>Dream Studio Website</h3><p>Premium salon website with services and a polished responsive design.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div></div></article>
+      <article class="glass project"><div class="project-img">✂️</div><div class="project-body"><h3>Salon Website</h3><p>Professional website concept for Huppa Huiyya Luxury Salon.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div></div></article>
+      <article class="glass project"><div class="project-img">🚚</div><div class="project-body"><h3>K.R. Enterprises</h3><p>Business website concept for earth filling and material supply.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div></div></article>
+    </div>
+  </section>
+
+  <section id="education" class="reveal">
+    <div class="two">
+      <article class="glass card">
+        <h2 class="section-title">Education</h2><div class="timeline">
+          <div class="item"><h3>Atharva University</h3><p>Bachelor of Technology — Computer Science Engineering</p></div>
+          <div class="item"><h3>HSC (12th) — PCM</h3><p>Bhavans Vidya Mandir, Mumbai</p></div>
+          <div class="item"><h3>SSC (10th)</h3><p>Bhavans Vidya Mandir, Mumbai</p></div>
+        </div>
+      </article>
+      <article class="glass card" id="certificates">
+        <h2 class="section-title">Certifications & Learning</h2>
+        <div class="cert"><span><span class="check">✓</span> AI Foundation Course — geo.ai Classroom</span><span class="year">2026</span></div>
+        <div class="cert"><span><span class="check">✓</span> Cisco Networking Academy — Cybersecurity</span><span class="year">Learning</span></div>
+        <div class="cert"><span><span class="check">✓</span> Python & Web Development</span><span class="year">Learning</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <div class="contact">
+      <article class="glass card"><h2 class="section-title">Let's Build Something Amazing Together! 🚀</h2><p>I’m always happy to connect about projects, learning and technology.</p></article>
+      <div class="contact-grid">
+        <article class="glass contact-card"><small>Email</small><a href="mailto:ithesh18@gmail.com">ithesh18@gmail.com</a></article>
+        <article class="glass contact-card"><small>Phone</small><a href="tel:+919321616022">+91 9321616022</a></article>
+        <article class="glass contact-card"><small>GitHub</small><a href="https://github.com/ithesh18-bot" target="_blank">github.com/ithesh18-bot</a></article>
+      </div>
+    </div>
+  </section>
+
+  <footer><span>© 2026 Ithesh Udaiyar. All Rights Reserved.</span><span>Built with ❤️ and lots of coffee ☕</span></footer>
+</main>
+</div>
+<script>
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
+const links=document.querySelectorAll('.side-links a');
+const sections=[...document.querySelectorAll('main section[id]')];
+window.addEventListener('scroll',()=>{let current='home';sections.forEach(s=>{if(scrollY>=s.offsetTop-180)current=s.id});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current))});
+</script>
+</body>
+</html>
